@@ -19,14 +19,14 @@
   function euro(n) { return n == null ? todo("tarif") : new Intl.NumberFormat("fr-FR").format(n) + " €"; }
   function nf(n) { return new Intl.NumberFormat("fr-FR").format(n) + " €"; }
   function fromPrice(f) {
-    if (f.tarifs && f.tarifs.length) { var m = Math.min.apply(null, f.tarifs.map(function (t) { return t.prix; })); var c = f.tarifs.filter(function (t) { return t.cpf; }).map(function (t) { return t.cpf; }); return (f.tarifs.length > 1 ? "À partir de " : "") + nf(m) + (c.length ? " · CPF " + (c.length > 1 && Math.min.apply(null, c) !== Math.max.apply(null, c) ? "dès " : "") + nf(Math.min.apply(null, c)) : ""); }
+    if (f.tarifs && f.tarifs.length) { var m = Math.min.apply(null, f.tarifs.map(function (t) { return t.prix; })); return (f.tarifs.length > 1 ? "À partir de " : "") + nf(m) + ""; }
     return euro(f.prix);
   }
-  function tarifTable(f, choose) {
+  function tarifTable(f, choose, sansCpf) { // sansCpf : page Formations (les tarifs CPF restent sur la page Tarifs)
     var ch = choose && f.form_entry;
     if (!f.tarifs || !f.tarifs.length) return euro(f.prix);
-    return '<div class="tablewrap"><table class="plan"><thead><tr><th>Formule</th><th>Tarif</th><th>Si financement CPF</th>' + (ch ? '<th></th>' : '') + '</tr></thead><tbody>' +
-      f.tarifs.map(function (t, i) { return "<tr><td>" + esc(t.label) + "</td><td><strong>" + nf(t.prix) + "</strong></td><td>" + (t.cpf ? nf(t.cpf) : "—") + "</td>" + (ch ? "<td>" + (t.form ? '<a class="btn ghost" style="padding:8px 18px;white-space:nowrap" href="' + inscLink(f, i) + '">Choisir</a>' : "") + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
+    return '<div class="tablewrap"><table class="plan"><thead><tr><th>Formule</th><th>Tarif</th>' + (sansCpf ? '' : '<th>Si financement CPF</th>') + (ch ? '<th></th>' : '') + '</tr></thead><tbody>' +
+      f.tarifs.map(function (t, i) { return "<tr><td>" + esc(t.label) + "</td><td><strong>" + nf(t.prix) + "</strong></td>" + (sansCpf ? "" : "<td>" + (t.cpf ? nf(t.cpf) : "—") + "</td>") + (ch ? "<td>" + (t.form ? '<a class="btn ghost" style="padding:8px 18px;white-space:nowrap" href="' + inscLink(f, i) + '">Choisir</a>' : "") + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
   function fdate(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
   function fperiod(a, b) {
@@ -118,7 +118,7 @@
                 "<div><dt>Public concerné</dt><dd>" + esc(f.public) + "</dd></div><div><dt>Prérequis</dt><dd>" + esc(f.prerequis) + "</dd></div>" +
         "<div><dt>Délai d'accès</dt><dd>" + esc(f.delai_acces) + "</dd></div><div><dt>Financements</dt><dd>" + esc(f.financements) + "</dd></div>" +
         "<div><dt>Accessibilité</dt><dd>" + esc(f.accessibilite) + "</dd></div></dl>" +
-        "<h3>Tarifs </h3>" + tarifTable(f, true) + (f.prix_note ? "<p><small>" + esc(f.prix_note) + "</small></p>" : "") + "<h3>Objectifs</h3><ul>" + obj + "</ul><h3>Programme</h3>" + prog +
+        "<h3>Tarifs </h3>" + tarifTable(f, true, true) + (f.prix_note ? "<p><small>" + esc(f.prix_note) + "</small></p>" : "") + "<h3>Objectifs</h3><ul>" + obj + "</ul><h3>Programme</h3>" + prog +
         "<h3>Méthodes pédagogiques</h3><p>" + esc(f.moyens) + "</p><h3>Évaluation</h3><p>" + esc(f.evaluation) + "</p>" +
         "<h3>Résultats</h3><p>" + resHtml + '</p><div class="btns"><a class="btn" href="' + (f.tarifs && f.tarifs.length === 1 ? inscLink(f, 0) : 'inscription.html') + '">Je m\'inscris</a><a class="btn ghost" href="rendez-vous.html">En parler au téléphone</a><a class="btn ghost" href="#ask">Poser ma question</a></div></div></details>';
     }).join("");
