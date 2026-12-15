@@ -95,8 +95,8 @@ h+='<fieldset><legend>Financement</legend><h3>Mode de financement <span class="r
 h+=opt('radio','fin','moi','Je règle moi-même','','Espèces, carte bancaire, virement ou Wero. Un acompte de 30 % est à régler avant la formation, le reste pendant. Vous pouvez répartir entre plusieurs modes.',true);
 h+=opt('radio','fin','3',FIN[3][1],'',FIN[3][2],true);
 /* Rassurer : envoyer le bulletin ne déclenche aucun paiement */
-var RAS_MOI='💡 <b>Aucun paiement ne vous sera demandé en validant ce formulaire.</b> En envoyant ce bulletin, vous ne payez rien et vous ne vous engagez pas encore. Je vous envoie ensuite votre dossier par e-mail (devis, contrat, programme). Vous aurez 14 jours de rétractation après la signature du contrat avant de verser l\'acompte.';
-var RAS_CPF='💡 <b>Aucun paiement ne vous sera demandé en validant ce formulaire.</b> En envoyant ce bulletin, vous ne payez rien et vous ne vous engagez pas encore. Je vous envoie ensuite par e-mail le mode d\'emploi pour vous inscrire sur Mon Compte Formation, où vous réglerez le reste à charge de 150 € (sauf exonération).';
+var RAS_MOI='💡 <b>Aucun paiement ne vous sera demandé en validant ce formulaire.</b> En envoyant ce bulletin, vous ne payez rien et vous ne vous engagez à rien. Je vous envoie ensuite votre dossier par e-mail (devis, contrat, programme). Vous aurez 14 jours de rétractation après la signature du contrat avant de verser l\'acompte.';
+var RAS_CPF='💡 <b>Aucun paiement ne vous sera demandé en validant ce formulaire.</b> En envoyant ce bulletin, vous ne payez rien et vous ne vous engagez à rien. Je vous envoie ensuite par e-mail le mode d\'emploi pour vous inscrire sur Mon Compte Formation, où vous réglerez le reste à charge de 150 € (sauf exonération).';
 function ras(id,t){return '<div class="jf-ras" id="'+id+'" style="background:var(--creme2);border-left:3px solid var(--or);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:.93rem;line-height:1.5">'+t+'</div>';}
 h+='<div id="jf-pay" hidden><h3>Comment souhaitez-vous régler ?</h3>'+ras('jf-ras-pay',RAS_MOI)+'<p class="hint" id="jf-pay-tot"></p><div id="jf-pay-box"></div></div>';
 h+='</fieldset>';
