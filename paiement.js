@@ -7,10 +7,10 @@
 (function () {
   var CASH_MAX = 1000;
   var MODES = [
-    { k: 'esp', t: 'Espèces', form: 'Espèce', n: '1 000 € maximum au total', max: CASH_MAX },
-    { k: 'cb', t: 'Carte bancaire', form: 'Carte bancaire', n: '' },
+    { k: 'esp', t: 'Espèces', form: 'Espèce', n: 'Sur place, sur rendez-vous · 1 000 € maximum au total', max: CASH_MAX },
+    { k: 'cb', t: 'Carte bancaire', form: 'Carte bancaire', n: 'Sur place, sur rendez-vous' },
     { k: 'vir', t: 'Virement bancaire', form: 'Virement ou Wero', n: 'Mon RIB vous est envoyé avec votre dossier' },
-    { k: 'wero', t: 'Wero', form: 'Virement ou Wero', n: 'Mon numéro Wero vous est envoyé par e-mail' }
+    { k: 'wero', t: 'Wero', form: 'Virement ou Wero', n: 'Le bon numéro Wero à utiliser vous est envoyé par e-mail' }
   ];
   var CSS = '.jcp-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;margin:0 0 10px;border:1px solid #e4d9c9;border-radius:12px;background:var(--creme)}' +
     '.jcp-row.on{border-color:var(--or);background:#fff;box-shadow:0 0 0 2px rgba(201,169,110,.4)}' +
