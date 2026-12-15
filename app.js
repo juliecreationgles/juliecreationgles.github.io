@@ -26,7 +26,7 @@
     var ch = choose && f.form_entry;
     if (!f.tarifs || !f.tarifs.length) return euro(f.prix);
     return '<div class="tablewrap"><table class="plan"><thead><tr><th>Formule</th><th>Tarif</th>' + (sansCpf ? '' : '<th>Si financement CPF</th>') + (ch ? '<th></th>' : '') + '</tr></thead><tbody>' +
-      f.tarifs.map(function (t, i) { return "<tr><td>" + esc(t.label) + "</td><td><strong>" + nf(t.prix) + "</strong></td>" + (sansCpf ? "" : "<td>" + (t.cpf ? nf(t.cpf) : "—") + "</td>") + (ch ? "<td>" + (t.form ? '<a class="btn ghost" style="padding:8px 18px;white-space:nowrap" href="' + inscLink(f, i) + '">Choisir</a>' : "") + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
+      f.tarifs.map(function (t, i) { var nc = 2 + (sansCpf ? 0 : 1) + (ch ? 1 : 0), g = t.groupe && (i === 0 || f.tarifs[i - 1].groupe !== t.groupe) ? '<tr class="tarif-groupe"><td colspan="' + nc + '" style="padding-top:' + (i ? 22 : 10) + 'px;font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--or-fonce);border-bottom:1px solid var(--or)">' + esc(t.groupe) + "</td></tr>" : ""; return g + "<tr><td>" + esc(t.groupe && t.court ? t.court : t.label) + "</td><td><strong>" + nf(t.prix) + "</strong></td>" + (sansCpf ? "" : "<td>" + (t.cpf ? nf(t.cpf) : "—") + "</td>") + (ch ? "<td>" + (t.form ? '<a class="btn ghost" style="padding:8px 18px;white-space:nowrap" href="' + inscLink(f, i) + '">Choisir</a>' : "") + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
   function fdate(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
   function fperiod(a, b) {
