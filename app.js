@@ -66,7 +66,7 @@
       return '<li><a href="' + it[0] + '"' + cur + ">" + it[1] + "</a></li>";
     }).join("");
     li += '<li><a class="cta" href="inscription.html">Je m\'inscris</a></li>';
-    return '<div class="topbar">Inscriptions ouvertes toute l\'année · <a href="rendez-vous.html">Besoin d\'en parler ? Réservez un rendez-vous téléphonique</a></div>' +
+    return '<div class="topbar">Inscriptions ouvertes toute l\'année</div>' +
       '<header class="site"><div class="wrap nav">' +
       '<a class="logo" href="index.html">' + esc(S.nom || "Mon centre") + "<small>" + esc(S.baseline || "") + "</small></a>" +
       '<button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>' +
