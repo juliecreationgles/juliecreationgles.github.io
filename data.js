@@ -211,11 +211,11 @@ window.FORMATIONS = [
       { label: "En privé — 1 jour", prix: 700, cpf: true, form: "En individuel -- 1 jour 700€" },
       { label: "En privé — 2 jours", prix: 1190, cpf: true, form: "En individuel -- 2 jours 1190€" },
       { label: "En privé — 3 jours", prix: 1610, cpf: true, form: "En individuel -- 3 jours 1610€" },
-      { label: "En duo — 1 jour (par élève)", prix: 525, cpf: true, form: "En duo -- 1 jour 525€" },
+      { label: "En duo — 1 jour (par élève)", prix: 525, form: "En duo -- 1 jour 525€" },
       { label: "En duo — 2 jours (par élève)", prix: 875, cpf: true, form: "En duo -- 2 jours 875€" },
       { label: "En duo — 3 jours (par élève)", prix: 1090, cpf: true, form: "En duo -- 3 jours 1090€" }
     ],
-    prix_note: "En duo, le tarif est par élève et c'est à vous de trouver votre binôme.",
+    prix_note: "En duo, le tarif est par élève et c'est à vous de trouver votre binôme. En duo, financement CPF possible uniquement pour 2 ou 3 jours (pas pour 1 jour).",
     public: "Prothésistes ongulaires en exercice qui souhaitent consolider leur technique et se perfectionner.",
     prerequis: "Niveau base recommandé.",
     objectifs: [
