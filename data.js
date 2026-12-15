@@ -130,8 +130,8 @@ window.FORMATIONS = [
     format: "Présentiel, en groupe de 4 élèves max",
     duree: "1 ou 2 jours (7 h par jour : de 9 h à 16 h 30, avec 30 min de pause déjeuner)",
     tarifs: [
-      { label: "Jour 1 uniquement (7 h)", prix: 390, form: "Uniquement le jour 1 (7h) 390€" },
-      { label: "Jour 2 uniquement (7 h)", prix: 390, form: "Uniquement le jour 2 (7h) 390€" },
+      { label: "Le jour 1 uniquement (7 h)", prix: 390, form: "Uniquement le jour 1 (7h) 390€" },
+      { label: "Le jour 2 uniquement (7 h)", prix: 390, form: "Uniquement le jour 2 (7h) 390€" },
       { label: "Les 2 jours : Jour 1 + Jour 2 (14 h)", prix: 590, cpf: 1500, form: "Les deux jours (14h) 590€" }
     ],
     prix_note: "Formation en groupe de 4 élèves max. Le programme de chaque journée est déjà défini et ne peut pas être modifié si vous choisissez une seule journée. Financement CPF possible uniquement pour la formule 2 jours (pas pour une seule journée).",
