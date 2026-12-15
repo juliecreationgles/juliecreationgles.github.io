@@ -19,14 +19,14 @@
   function euro(n) { return n == null ? todo("tarif") : new Intl.NumberFormat("fr-FR").format(n) + " €"; }
   function nf(n) { return new Intl.NumberFormat("fr-FR").format(n) + " €"; }
   function fromPrice(f) {
-    if (f.tarifs && f.tarifs.length) { var m = Math.min.apply(null, f.tarifs.map(function (t) { return t.prix; })); return (f.tarifs.length > 1 ? "À partir de " : "") + nf(m) + ""; }
+    if (f.tarifs && f.tarifs.length) { var m = Math.min.apply(null, f.tarifs.map(function (t) { return t.prix; })); var c = f.tarifs.filter(function (t) { return t.cpf; }).map(function (t) { return t.cpf; }); return (f.tarifs.length > 1 ? "À partir de " : "") + nf(m) + (c.length ? " · CPF " + (c.length > 1 && Math.min.apply(null, c) !== Math.max.apply(null, c) ? "dès " : "") + nf(Math.min.apply(null, c)) : ""); }
     return euro(f.prix);
   }
   function tarifTable(f, choose) {
     var ch = choose && f.form_entry;
     if (!f.tarifs || !f.tarifs.length) return euro(f.prix);
-    return '<div class="tablewrap"><table class="plan"><thead><tr><th>Formule</th><th>Tarif</th>' + (ch ? '<th></th>' : '') + '</tr></thead><tbody>' +
-      f.tarifs.map(function (t, i) { return "<tr><td>" + esc(t.label) + "</td><td><strong>" + nf(t.prix) + "</strong></td>" + (ch ? "<td>" + (t.form ? '<a class="btn ghost" style="padding:8px 18px;white-space:nowrap" href="' + inscLink(f, i) + '">Choisir</a>' : "") + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
+    return '<div class="tablewrap"><table class="plan"><thead><tr><th>Formule</th><th>Tarif</th><th>Si financement CPF</th>' + (ch ? '<th></th>' : '') + '</tr></thead><tbody>' +
+      f.tarifs.map(function (t, i) { return "<tr><td>" + esc(t.label) + "</td><td><strong>" + nf(t.prix) + "</strong></td><td>" + (t.cpf ? nf(t.cpf) : "—") + "</td>" + (ch ? "<td>" + (t.form ? '<a class="btn ghost" style="padding:8px 18px;white-space:nowrap" href="' + inscLink(f, i) + '">Choisir</a>' : "") + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
   function fdate(iso) { var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
   function fperiod(a, b) {
