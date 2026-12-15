@@ -83,5 +83,9 @@
 <div id="site-footer"></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>/* Bandeau blanc du haut : centré entre le menu et le grand titre */
+(function(){var hero=document.querySelector('.hero'),p=hero&&hero.querySelector('.pill'),h=hero&&hero.querySelector('h1');if(!p||!h)return;
+function f(){p.style.transform='';var y=scrollY,a=hero.getBoundingClientRect().top+y,b=p.getBoundingClientRect(),c=h.getBoundingClientRect().top+y,m=(b.top+b.bottom)/2+y;p.style.transform='translateY('+Math.round((a+c)/2-m)+'px)';}
+f();addEventListener('load',f);addEventListener('resize',f);if(document.fonts)document.fonts.ready.then(f);})();</script>
 </body>
 </html>
