@@ -35,6 +35,9 @@
 #jf .opt b{display:block;font-weight:600}
 #jf .opt em{display:block;font-style:normal;color:var(--or-fonce);font-weight:500}
 #jf .opt small{display:block;color:var(--gris)}
+#jf .optf span>b{font-weight:400}
+#jf .optf em{font-weight:400}
+#jf .optf em b{display:inline;font-weight:700}
 #jf .hint{color:var(--gris);font-size:.88rem;margin:-4px 0 14px}
 #jf [hidden]{display:none!important}
 #jf .hp{position:absolute;left:-9999px}
@@ -84,7 +87,7 @@ function opt(type,name,i,t,p,n,req){return '<label class="opt"><input type="'+ty
 function inp(n,l,type,extra){return '<label class="f">'+l+' <span class="req">*</span><input type="'+(type||'text')+'" name="'+n+'" required'+(extra||'')+'></label>';}
 var h='';
 h+='<fieldset><legend>Choix de la formation et de la date</legend><p class="hint">Formations éligibles au CPF : en cas de financement par le CPF, le tarif est majoré pour couvrir les frais de gestion de l\'organisme partenaire. Le tarif CPF est indiqué pour chaque formule (150 € de reste à charge compris).</p>';
-G.forEach(function(g){h+='<h3>'+g.t+'</h3>';g.o.forEach(function(o,i){h+=opt('checkbox',g.k,i,o[1],o[2],o[3]);});h+='<div class="jf-gdates" id="jf-dl-'+g.k+'"></div>';});
+G.forEach(function(g){h+='<h3>'+g.t+'</h3>';g.o.forEach(function(o,i){h+=opt('checkbox',g.k,i,o[1],String(o[2]).replace(/(\d[\d ]*€)/g,'<b>$1</b>'),o[3]).replace('<label class="opt">','<label class="opt optf">');});h+='<div class="jf-gdates" id="jf-dl-'+g.k+'"></div>';});
 h+='</fieldset>';
 h+='<fieldset><legend>Vos coordonnées</legend><div class="grid">'+inp('prenom','Prénom','text',' autocomplete="given-name"')+inp('nom','Nom','text',' autocomplete="family-name"')+'</div><div class="grid">'+inp('tel','Numéro de téléphone (WhatsApp)','tel',' autocomplete="tel"')+inp('mail','Adresse e-mail','email',' autocomplete="email"')+'</div>'+inp('adr','Adresse postale','text',' autocomplete="street-address"')+'<div class="grid">'+inp('ville','Ville et code postal','text',' autocomplete="postal-code"')+inp('naiss','Date de naissance','date','')+'</div></fieldset>';
 h+='<fieldset><legend>Financement</legend><h3>Mode de financement <span class="req">*</span></h3>';
