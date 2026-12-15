@@ -72,6 +72,7 @@ window.SITE = {
    programme : une entrée par jour, dans l'ordre. matin / apresmidi = listes,
    matin_titre / apresmidi_titre = thème facultatif, items = liste simple, note = phrase facultative.
    tarifs = liste de formules ; cpf = tarif si financement CPF (rien = pas de CPF pour cette formule).
+   groupe / court (facultatifs) = titre de sous-partie dans le tableau des tarifs, et libellé court affiché dessous.
 Bouton « Choisir » (page Tarifs) : il coche la case dans le bulletin d'inscription selon l'ORDRE des tarifs.
 Si vous ajoutez, supprimez ou déplacez un tarif ici, faites la même chose dans le bulletin (inscription.html).
 form_entry / form : servent seulement si le formulaire Google est intégré directement (texte EXACT de la réponse).
@@ -208,12 +209,12 @@ window.FORMATIONS = [
     format: "Présentiel, en privé ou en duo",
     duree: "1, 2 ou 3 jours au choix (7 h par jour : de 9 h à 16 h 30, avec 30 min de pause déjeuner)",
     tarifs: [
-      { label: "En privé — 1 jour", prix: 700, cpf: 1500, form: "En individuel -- 1 jour 700€" },
-      { label: "En privé — 2 jours", prix: 1190, cpf: 2500, form: "En individuel -- 2 jours 1190€" },
-      { label: "En privé — 3 jours", prix: 1610, cpf: 3000, form: "En individuel -- 3 jours 1610€" },
-      { label: "En duo — 1 jour (par élève)", prix: 525, form: "En duo -- 1 jour 525€" },
-      { label: "En duo — 2 jours (par élève)", prix: 875, cpf: 1600, form: "En duo -- 2 jours 875€" },
-      { label: "En duo — 3 jours (par élève)", prix: 1090, cpf: 2000, form: "En duo -- 3 jours 1090€" }
+      { label: "En privé — 1 jour", groupe: "En privé", court: "1 jour", prix: 700, cpf: 1500, form: "En individuel -- 1 jour 700€" },
+      { label: "En privé — 2 jours", groupe: "En privé", court: "2 jours", prix: 1190, cpf: 2500, form: "En individuel -- 2 jours 1190€" },
+      { label: "En privé — 3 jours", groupe: "En privé", court: "3 jours", prix: 1610, cpf: 3000, form: "En individuel -- 3 jours 1610€" },
+      { label: "En duo — 1 jour (par élève)", groupe: "En duo — tarif par élève", court: "1 jour", prix: 525, form: "En duo -- 1 jour 525€" },
+      { label: "En duo — 2 jours (par élève)", groupe: "En duo — tarif par élève", court: "2 jours", prix: 875, cpf: 1600, form: "En duo -- 2 jours 875€" },
+      { label: "En duo — 3 jours (par élève)", groupe: "En duo — tarif par élève", court: "3 jours", prix: 1090, cpf: 2000, form: "En duo -- 3 jours 1090€" }
     ],
     prix_note: "En duo, le tarif est par élève et c'est à vous de trouver votre binôme. En duo, financement CPF possible uniquement pour 2 ou 3 jours (pas pour 1 jour).",
     public: "Prothésistes ongulaires en exercice qui souhaitent consolider leur technique et se perfectionner.",
