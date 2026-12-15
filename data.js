@@ -118,7 +118,7 @@ window.FORMATIONS = [
     evaluation: "En groupe : examen théorique (1 h) et épreuve pratique sur modèle (5 h) le 5e jour. En duo et en privé : évaluation continue de la pratique à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition), et bilan individuel. Dans tous les cas, remise du certificat en fin de formation.",
     delai_acces: "Autofinancement : inscription au plus tard 14 jours avant le début de la formation. Financement CPF : inscription au plus tard 3 semaines avant.",
     accessibilite: "Locaux accessibles aux personnes en situation de handicap. Pour toute adaptation, contactez le référent handicap avant l'inscription.",
-    financements: "Autofinancement ou CPF (tarif CPF indiqué ci-dessus, majoré pour couvrir les frais de gestion de l'organisme partenaire).",
+    financements: "Autofinancement ou CPF (tarifs CPF sur la page Tarifs).",
     taux_satisfaction: null,
     taux_reussite: null
   },
@@ -156,7 +156,7 @@ window.FORMATIONS = [
     evaluation: "Évaluation continue de la pratique sur vos propres mains, à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition). Bilan individuel et remise du certificat en fin de formation.",
     delai_acces: "Autofinancement : inscription au plus tard 14 jours avant le début de la formation. Financement CPF : inscription au plus tard 3 semaines avant.",
     accessibilite: "Locaux accessibles aux personnes en situation de handicap. Pour toute adaptation, contactez le référent handicap avant l'inscription.",
-    financements: "Autofinancement ou CPF (formule 2 jours uniquement, tarif CPF indiqué ci-dessus, majoré pour couvrir les frais de gestion de l'organisme partenaire).",
+    financements: "Autofinancement ou CPF (formule 2 jours uniquement ; tarifs CPF sur la page Tarifs).",
     taux_satisfaction: null,
     taux_reussite: null
   },
@@ -196,7 +196,7 @@ window.FORMATIONS = [
     evaluation: "Évaluation continue de la pratique sur vos propres mains, à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition). Bilan individuel et remise du certificat en fin de formation.",
     delai_acces: "Autofinancement : inscription au plus tard 14 jours avant le début de la formation. Financement CPF : inscription au plus tard 3 semaines avant.",
     accessibilite: "Locaux accessibles aux personnes en situation de handicap. Pour toute adaptation, contactez le référent handicap avant l'inscription.",
-    financements: "Autofinancement ou CPF (tarif CPF indiqué ci-dessus, majoré pour couvrir les frais de gestion de l'organisme partenaire).",
+    financements: "Autofinancement ou CPF (tarifs CPF sur la page Tarifs).",
     taux_satisfaction: null,
     taux_reussite: null
   },
@@ -231,7 +231,7 @@ window.FORMATIONS = [
     evaluation: "Évaluation continue de la pratique sur vos propres mains, à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition). Bilan individuel et remise du certificat en fin de formation.",
     delai_acces: "Autofinancement : inscription au plus tard 14 jours avant le début de la formation. Financement CPF : inscription au plus tard 3 semaines avant.",
     accessibilite: "Locaux accessibles aux personnes en situation de handicap. Pour toute adaptation, contactez le référent handicap avant l'inscription.",
-    financements: "Autofinancement ou CPF (tarif CPF indiqué ci-dessus, majoré pour couvrir les frais de gestion de l'organisme partenaire).",
+    financements: "Autofinancement ou CPF (tarifs CPF sur la page Tarifs).",
     taux_satisfaction: null,
     taux_reussite: null
   },
@@ -263,7 +263,7 @@ window.FORMATIONS = [
     evaluation: "Évaluation continue de la pratique sur vos propres mains, à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition). Bilan individuel et remise du certificat en fin de formation.",
     delai_acces: "Autofinancement : inscription au plus tard 14 jours avant le début de la formation. Financement CPF : inscription au plus tard 3 semaines avant.",
     accessibilite: "Locaux accessibles aux personnes en situation de handicap. Pour toute adaptation, contactez le référent handicap avant l'inscription.",
-    financements: "Autofinancement ou CPF (tarif CPF indiqué ci-dessus, majoré pour couvrir les frais de gestion de l'organisme partenaire).",
+    financements: "Autofinancement ou CPF (tarifs CPF sur la page Tarifs).",
     taux_satisfaction: null,
     taux_reussite: null
   }
