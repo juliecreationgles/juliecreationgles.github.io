@@ -88,7 +88,7 @@ G.forEach(function(g){h+='<h3>'+g.t+'</h3>';g.o.forEach(function(o,i){h+=opt('ch
 h+='</fieldset>';
 h+='<fieldset><legend>Vos coordonnées</legend><div class="grid">'+inp('prenom','Prénom','text',' autocomplete="given-name"')+inp('nom','Nom','text',' autocomplete="family-name"')+'</div><div class="grid">'+inp('tel','Numéro de téléphone (WhatsApp)','tel',' autocomplete="tel"')+inp('mail','Adresse e-mail','email',' autocomplete="email"')+'</div>'+inp('adr','Adresse postale','text',' autocomplete="street-address"')+'<div class="grid">'+inp('ville','Ville et code postal','text',' autocomplete="postal-code"')+inp('naiss','Date de naissance','date','')+'</div></fieldset>';
 h+='<fieldset><legend>Financement</legend><h3>Mode de financement <span class="req">*</span></h3>';
-h+=opt('radio','fin','moi','Je règle moi-même','','Espèces, carte bancaire, virement ou Wero : vous pouvez répartir entre plusieurs modes.',true);
+h+=opt('radio','fin','moi','Je règle moi-même','','Espèces, carte bancaire, virement ou Wero. Un acompte de 30 % est à régler avant la formation, le reste pendant. Vous pouvez répartir entre plusieurs modes.',true);
 h+=opt('radio','fin','3',FIN[3][1],'',FIN[3][2],true);
 h+='<div id="jf-pay" hidden><h3>Comment souhaitez-vous régler ?</h3><p class="hint" id="jf-pay-tot"></p><div id="jf-pay-box"></div></div>';
 h+='</fieldset>';
@@ -97,10 +97,11 @@ h+='<fieldset><legend>Droit à l\'image</legend><h3>Photos et vidéos <span clas
 h+='<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p id="jf-err" role="alert"></p><button class="btn" type="submit">Envoyer mon bulletin</button>';
 form.innerHTML=h;
 /* Répartition du paiement (Je règle moi-même) : total = formules cochées, au tarif sans CPF */
-var PAY=window.JCPaiement?JCPaiement(document.getElementById('jf-pay-box')):null;
+var PAY=window.JCReglement?JCReglement(document.getElementById('jf-pay-box')):null;
+function jfPct(){return parseFloat(String((window.SITE||{}).acompte_pct||'30').replace(',','.'))||30;}
 function prixOpt(v){var m=String(v).match(/(\d[\d ]*)\s*€/);return m?+m[1].replace(/\s/g,''):0;}
-function jfTotal(){var t=0;G.forEach(function(g){Array.prototype.forEach.call(form.querySelectorAll('input[name="'+g.k+'"]:checked'),function(x){t+=prixOpt(g.o[+x.value][0]);});});return t;}
-function majPay(){var f=form.querySelector('input[name="fin"]:checked'),moi=!!(f&&f.value==='moi'&&PAY),t=jfTotal();document.getElementById('jf-pay').hidden=!moi;if(!moi)return;PAY.setTotal(t);document.getElementById('jf-pay-tot').textContent=t?'Total de votre inscription : '+new Intl.NumberFormat('fr-FR').format(t)+' €':'Choisissez d\'abord votre formation ci-dessus : le total s\'affichera ici.';}
+function jfTotal(acompte){var t=0,pct=jfPct();G.forEach(function(g){Array.prototype.forEach.call(form.querySelectorAll('input[name="'+g.k+'"]:checked'),function(x){var p=prixOpt(g.o[+x.value][0]);t+=acompte?Math.round(p*pct)/100:p;});});return t;}
+function majPay(){var f=form.querySelector('input[name="fin"]:checked'),moi=!!(f&&f.value==='moi'&&PAY),t=jfTotal();document.getElementById('jf-pay').hidden=!moi;if(!moi)return;PAY.set(t,jfTotal(true),jfPct());document.getElementById('jf-pay-tot').textContent=t?'Total de votre inscription : '+new Intl.NumberFormat('fr-FR').format(t)+' €':'Choisissez d\'abord votre formation ci-dessus : le total s\'affichera ici.';}
 form.addEventListener('change',function(ev){if(ev.target.name==='fin'||G.some(function(g){return g.k===ev.target.name;}))majPay();});
 form.addEventListener('change',function(){var r=form.querySelector('input[name="handi"]:checked');form.querySelector('[data-for="handi"]').hidden=!(r&&r.value==='0');});
 function done(){form.innerHTML='<div class="ok"><h2>Merci, votre bulletin est bien envoyé !</h2><p>'+(window.__jfRes?'Vos dates sont bloquées pour vous, en attente de la validation de votre dossier. Je reviendrai vers vous dans les meilleurs délais pour vous la confirmer et répondre à vos questions.':'Je reviendrai vers vous dans les meilleurs délais pour vous proposer les dates disponibles et répondre à vos questions.')+'</p><p>Au plaisir de vous accompagner prochainement,<br><strong>Julie</strong></p></div>';form.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -137,7 +138,7 @@ function chargerCreneaux(){return fetch(API,{cache:'no-store'}).then(function(r)
 form.addEventListener('change',function(ev){if(G.some(function(g){return g.k===ev.target.name;}))rendreDates();});
 form.addEventListener('submit',function(ev){
   if(JF_OK||form.elements.website.value)return;
-  var fz=form.querySelector('input[name="fin"]:checked');if(fz&&fz.value==='moi'&&PAY){var pz=PAY.get();if(pz.err&&jfChoisies().length){ev.preventDefault();ev.stopImmediatePropagation();document.getElementById('jf-err').textContent='Mode de paiement : '+pz.err;document.getElementById('jf-pay').scrollIntoView({behavior:'smooth',block:'center'});return;}}
+  var fz=form.querySelector('input[name="fin"]:checked');if(fz&&fz.value==='moi'&&PAY){var pz=PAY.get();if(pz.err&&jfChoisies().length){ev.preventDefault();ev.stopImmediatePropagation();document.getElementById('jf-err').textContent=pz.err;document.getElementById('jf-pay').scrollIntoView({behavior:'smooth',block:'center'});return;}}
   var ch=jfChoisies();if(!ch.length||!CR)return;
   var items=[],manque=[],err=document.getElementById('jf-err');
   ch.forEach(function(c){if(!(CR[c.site]||[]).length)return;var x=form.querySelector('input[name="'+jfNom(c.site)+'"]:checked');if(x)items.push({site:c.site,debut:x.value});else manque.push(c);});
@@ -163,7 +164,7 @@ if(!any){err.textContent='Veuillez choisir au moins une formation.';form.querySe
 ['nom','prenom','tel','mail','adr','ville'].forEach(function(k){P.append('entry.'+E[k],form.elements[k].value.trim());});
 var d=form.elements.naiss.value.split('-');P.append('entry.'+E.naiss+'_year',d[0]);P.append('entry.'+E.naiss+'_month',String(+d[1]));P.append('entry.'+E.naiss+'_day',String(+d[2]));
 var f=form.querySelector('input[name="fin"]:checked');
-if(f.value==='moi'&&PAY){var ps=PAY.get();if(ps.err){err.textContent='Mode de paiement : '+ps.err;document.getElementById('jf-pay').scrollIntoView({behavior:'smooth',block:'center'});return;}ps.forms.forEach(function(x){P.append('entry.'+E.fin,x);});P.append('entry.'+E.rep,ps.texte);}
+if(f.value==='moi'&&PAY){var ps=PAY.get();if(ps.err){err.textContent=ps.err;document.getElementById('jf-pay').scrollIntoView({behavior:'smooth',block:'center'});return;}ps.forms.forEach(function(x){P.append('entry.'+E.fin,x);});P.append('entry.'+E.rep,ps.texte);}
 else P.append('entry.'+E.fin,FIN[+f.value][0]);
 P.append('entry.'+E.dates,window.__jfDates||'Aucune date choisie sur le site');
 var r=form.querySelector('input[name="handi"]:checked');P.append('entry.'+E.handi,HANDI[+r.value]);
