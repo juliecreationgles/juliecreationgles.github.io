@@ -38,6 +38,17 @@
 #jf .opt em .cpf{font-weight:400}
 #jf h3.jf-gt{font-weight:700;font-size:1.6rem;margin:34px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--or)}
 #jf .hint+h3.jf-gt{margin-top:18px}
+/* Formations en menus dépliants : le titre seul, puis les variantes au toucher */
+#jf .jf-acc{margin:0 0 12px;border:1px solid #e4d9c9;border-radius:14px;background:#fff}
+#jf .jf-acc-h{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:0;background:none;font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--noir);text-align:left;cursor:pointer;line-height:1.25}
+#jf .jf-acc-i{flex:none;font-family:var(--sans);font-size:1rem;color:var(--or-fonce);transition:transform .2s}
+#jf .jf-acc.open .jf-acc-i{transform:rotate(90deg)}
+#jf .jf-acc-b{padding:0 14px 4px}
+#jf .jf-acc-b:empty,#jf .jf-acc:not(.open):not(.has) .jf-acc-b{display:none}
+#jf .jf-acc:not(.open) .jf-acc-b .opt:not(.on){display:none}
+#jf .jf-acc-b .jf-acc-tip{margin:-2px 0 10px;font-size:.85rem;color:var(--gris)}
+#jf .jf-acc:not(.open) .jf-acc-tip{display:none}
+#jf .jf-acc+.jf-gdates{margin-top:-4px}
 #jf .optf span>b{font-weight:400}
 #jf .hint{color:var(--gris);font-size:.88rem;margin:-4px 0 14px}
 #jf [hidden]{display:none!important}
@@ -88,7 +99,7 @@ function opt(type,name,i,t,p,n,req){return '<label class="opt"><input type="'+ty
 function inp(n,l,type,extra){return '<label class="f">'+l+' <span class="req">*</span><input type="'+(type||'text')+'" name="'+n+'" required'+(extra||'')+'></label>';}
 var h='';
 h+='<fieldset><legend>Choix de la formation et de la date</legend><p class="hint">Formations éligibles au CPF : en cas de financement par le CPF, le tarif est majoré pour couvrir les frais de gestion de l\'organisme partenaire. Le tarif CPF est indiqué pour chaque formule (150 € de reste à charge compris).</p>';
-G.forEach(function(g){h+='<h3 class="jf-gt">'+g.t+'</h3>';g.o.forEach(function(o,i){h+=opt('checkbox',g.k,i,o[1],String(o[2]).replace(/(\s*·\s*CPF.*)$/,'<span class="cpf">$1</span>'),o[3]).replace('<label class="opt">','<label class="opt optf">');});h+='<div class="jf-gdates" id="jf-dl-'+g.k+'"></div>';});
+G.forEach(function(g){h+='<div class="jf-acc" data-k="'+g.k+'"><button type="button" class="jf-acc-h" aria-expanded="false"><span>'+g.t+'</span><span class="jf-acc-i" aria-hidden="true">▸</span></button><div class="jf-acc-b"><p class="jf-acc-tip">Choisissez votre formule :</p>';g.o.forEach(function(o,i){h+=opt('checkbox',g.k,i,o[1],String(o[2]).replace(/(\s*·\s*CPF.*)$/,'<span class="cpf">$1</span>'),o[3]).replace('<label class="opt">','<label class="opt optf">');});h+='</div></div><div class="jf-gdates" id="jf-dl-'+g.k+'"></div>';});
 h+='</fieldset>';
 h+='<fieldset><legend>Vos coordonnées</legend><div class="grid">'+inp('prenom','Prénom','text',' autocomplete="given-name"')+inp('nom','Nom','text',' autocomplete="family-name"')+'</div><div class="grid">'+inp('tel','Numéro de téléphone (WhatsApp)','tel',' autocomplete="tel"')+inp('mail','Adresse e-mail','email',' autocomplete="email"')+'</div>'+inp('adr','Adresse postale','text',' autocomplete="street-address"')+'<div class="grid">'+inp('ville','Ville et code postal','text',' autocomplete="postal-code"')+inp('naiss','Date de naissance','date','')+'</div></fieldset>';
 h+='<fieldset><legend>Financement</legend><h3>Mode de financement <span class="req">*</span></h3>';
@@ -104,6 +115,17 @@ h+='<fieldset><legend>Accueil</legend><h3>Situation de handicap <span class="req
 h+='<fieldset><legend>Droit à l\'image</legend><h3>Photos et vidéos <span class="req">*</span></h3><p class="hint">Pendant la formation, je publie parfois des photos ou des vidéos sur Instagram, Facebook, TikTok et ce site. Les photos de vos travaux (mains, sans visage) peuvent être publiées, sauf si vous vous y opposez. Pour les photos où l\'on reconnaît votre visage, faites votre choix ci-dessous. Refuser n\'a aucune conséquence sur votre formation, et vous pouvez changer d\'avis à tout moment (article 9 des <a href="cgv.html">CGV</a>).</p>'+IMG.map(function(t,i){return opt('radio','image',i,t,'','',i===0);}).join('')+'</fieldset>';
 h+='<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+ras('jf-ras-btn',RAS_MOI)+'<p id="jf-err" role="alert"></p><button class="btn" type="submit">Envoyer mon bulletin</button>';
 form.innerHTML=h;
+/* Menus dépliants : toucher un titre ouvre ses formules ; une seule formule par formation ; une fois choisie, le menu se referme sur ce choix */
+function accMaj(acc){var on=false;Array.prototype.forEach.call(acc.querySelectorAll('.jf-acc-b input'),function(x){x.closest('.opt').classList.toggle('on',x.checked);if(x.checked)on=true;});acc.classList.toggle('has',on);acc.querySelector('.jf-acc-h').setAttribute('aria-expanded',acc.classList.contains('open')?'true':'false');}
+function accOuvre(acc,o){acc.classList.toggle('open',o);accMaj(acc);}
+Array.prototype.forEach.call(form.querySelectorAll('.jf-acc'),function(acc){
+  acc.querySelector('.jf-acc-h').addEventListener('click',function(){accOuvre(acc,!acc.classList.contains('open'));});
+});
+form.addEventListener('change',function(ev){
+  var x=ev.target,acc=x.closest&&x.closest('.jf-acc');if(!acc||x.type!=='checkbox')return;
+  if(x.checked){Array.prototype.forEach.call(acc.querySelectorAll('.jf-acc-b input'),function(y){if(y!==x&&y.checked){y.checked=false;}});accOuvre(acc,false);}
+  else accOuvre(acc,true);
+},true);
 /* Répartition du paiement (Je règle moi-même) : total = formules cochées, au tarif sans CPF */
 var PAY=window.JCReglement?JCReglement(document.getElementById('jf-pay-box')):null;
 function jfPct(){return parseFloat(String((window.SITE||{}).acompte_pct||'30').replace(',','.'))||30;}
