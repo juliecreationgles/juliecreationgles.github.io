@@ -30,7 +30,7 @@ window.SITE = {
   hebergeur: "Site hébergé par GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — Tél. : +1 877 448 4820",
   qualiopi: false,                        // passer à true SEULEMENT si elle est certifiée Qualiopi
   qualiopi_num: "",
-  date_maj_legal: "23/11/2026",
+  date_maj_legal: "16/12/2026",
 
   /* ---------- MÉDIATEUR DE LA CONSOMMATION (obligatoire pour les particuliers) ---------- */
   mediateur_nom: "",
@@ -82,7 +82,7 @@ window.FORMATIONS = [
     id: "base",
     form_entry: "entry.595580456",
     titre: "Formation de base — Initial",
-    accroche: "Pour débuter ou pour remettre vos connaissances à jour : vous revoyez toutes les bases du métier selon les techniques actuelles, de la théorie jusqu'à la pose complète sur modèle, avec un vrai suivi en petit groupe.",
+    accroche: "Pour débuter ou pour remettre vos connaissances à jour : vous revoyez toutes les bases du métier selon les techniques actuelles, de la théorie jusqu'à la pose complète sur modèle, avec un vrai suivi personnalisé, en petit groupe, en duo ou en privé.",
     format: "Présentiel",
     duree: "5 jours en groupe, 3 jours en duo ou en privé (7 h par jour : de 9 h à 16 h 30, avec 30 min de pause déjeuner)",
     tarifs: [
@@ -90,7 +90,7 @@ window.FORMATIONS = [
       { label: "En duo (3 jours) — par élève", prix: 1190, cpf: 2500, form: "En duo -- 3 jours 1190€/élèves (Attention c'est à vous de trouver votre duo)" },
       { label: "En privé (3 jours)", prix: 1610, cpf: 3000, form: "En individuel -- 3 jours 1610€" }
     ],
-    prix_note: "Tarif par élève. En duo et en privé, le programme est identique mais concentré sur 3 jours, sans le jour d'examen. En duo, c'est à vous de trouver votre binôme.",
+    prix_note: "En duo et en privé, le programme est identique mais concentré sur 3 jours, sans le jour d'examen. En duo, le tarif est par élève et c'est à vous de trouver votre binôme.",
     public: "Toute personne souhaitant apprendre la prothésie ongulaire, se remettre à niveau ou perfectionner ses techniques selon les tendances actuelles. Ouvert aux personnes débutantes.",
     prerequis: "Aucun niveau requis.",
     objectifs: [
@@ -115,7 +115,7 @@ window.FORMATIONS = [
       { jour: "Jour 5",
         items: ["9 h : examen théorique (durée : 1 h)", "10 h : début de l'épreuve pratique sur modèle (durée : 5 h). C'est à vous de trouver votre modèle.", "Votre modèle déjeunera avec vous et devra être disponible jusqu'à 16 h environ.", "Elle devra arriver les ongles nus et sans vernis, même transparent.", "Remise du certificat", "Mes conseils individuels sur vos tarifs à appliquer après la formation", "La prise de photos", "Code promo Almas de 12 %"] }
     ],
-    moyens: "Alternance de théorie et de pratique (démonstrations, entraînement sur soi, sur capsule et sur modèle). Groupes de 4 élèves maximum.",
+    moyens: "Alternance de théorie et de pratique (démonstrations, entraînement sur soi, sur capsule et sur modèle). En groupe : 4 élèves maximum. En duo : 2 élèves. En privé : cours individuel.",
     evaluation: "En groupe : examen théorique (1 h) et épreuve pratique sur modèle (5 h) le 5e jour. En duo et en privé : évaluation continue de la pratique à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition), et bilan individuel. Dans tous les cas, remise du certificat en fin de formation.",
     delai_acces: "Autofinancement : inscription au plus tard 14 jours avant le début de la formation. Financement CPF : inscription au plus tard 3 semaines avant.",
     accessibilite: "Locaux accessibles aux personnes en situation de handicap. Pour toute adaptation, contactez le référent handicap avant l'inscription.",
@@ -171,7 +171,7 @@ window.FORMATIONS = [
     tarifs: [
       { label: "En groupe (2 jours, 4 élèves max)", prix: 550, cpf: 1500, form: "En groupe -- 2jours 550€" }
     ],
-    prix_note: "Tarif par élève.",
+    prix_note: "",
     public: "Prothésistes ongulaires en exercice qui souhaitent consolider leur technique et se perfectionner.",
     prerequis: "Niveau base recommandé.",
     objectifs: [
@@ -205,7 +205,7 @@ window.FORMATIONS = [
     id: "perfectionnement-prive",
     form_entry: "entry.1129581237",
     titre: "Coaching privé ou en duo",
-    accroche: "Un coaching 100 % à la carte, adapté à votre niveau, à vos lacunes et à vos envies. Vous choisissez la durée : 1, 2 ou 3 jours.",
+    accroche: "Un coaching 100 % à la carte, adapté à votre niveau, à vos lacunes et à vos envies, y compris pour vous préparer à la compétition. Vous choisissez la durée : 1, 2 ou 3 jours.",
     format: "Présentiel, en privé ou en duo",
     duree: "1, 2 ou 3 jours au choix (7 h par jour : de 9 h à 16 h 30, avec 30 min de pause déjeuner)",
     tarifs: [
@@ -222,11 +222,12 @@ window.FORMATIONS = [
     objectifs: [
       "Travailler précisément les techniques de votre choix",
       "Corriger vos lacunes avec un suivi individuel",
-      "Progresser à votre rythme"
+      "Progresser à votre rythme",
+      "Si vous le souhaitez, vous préparer à la compétition"
     ],
     programme: [
       { jour: "Programme 100 % à la carte",
-        items: ["Vous choisissez la durée : 1, 2 ou 3 jours.", "Le programme est construit avec vous avant la formation.", "Il s'adapte à votre niveau, à vos lacunes et à vos envies."] }
+        items: ["Vous choisissez la durée : 1, 2 ou 3 jours.", "Le programme est construit avec vous avant la formation.", "Il s'adapte à votre niveau, à vos lacunes et à vos envies.", "Préparation à la compétition possible, sur demande."] }
     ],
     moyens: "Accompagnement individuel (en privé) ou à deux (en duo) : démonstrations, pratique encadrée et corrections personnalisées.",
     evaluation: "Évaluation continue de la pratique sur vos propres mains, à chaque technique, avec une grille de critères (préparation, structure, limage, forme, finition). Bilan individuel et remise du certificat en fin de formation.",
