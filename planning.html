@@ -18,7 +18,7 @@
 </div></div>
 <section>
   <div class="wrap">
-    <div class="notice" style="margin-top:0"><strong>Comment réserver ?</strong> Choisissez la date qui vous convient, puis remplissez le <a href="inscription.html">bulletin d'inscription</a>. Votre date est alors bloquée pour vous pendant 48 heures. La réservation ne devient définitive qu'après validation de votre dossier, selon les <a href="cgv.html">conditions générales de vente</a>.</div>
+    <div class="notice" style="margin-top:0"><strong>Comment réserver ?</strong> Choisissez la date qui vous convient, puis remplissez le <a href="inscription.html">bulletin d'inscription</a>. Votre date est bloquée pour vous dès l'envoi du bulletin. La réservation ne devient définitive qu'après validation de votre dossier, selon les <a href="cgv.html">conditions générales de vente</a>.</div>
     <div id="pl-table"></div>
     <p style="margin-top:30px">Aucune date qui vous convient ? <a href="rendez-vous.html">Contactez-moi</a> : d'autres sessions peuvent être ouvertes.</p>
     
@@ -41,13 +41,25 @@ if(!box)return;
 box.innerHTML='<p class="hint">Chargement du planning…</p>';
 fetch(API,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   var p=j.planning||{sessions:[],libres:[]},rows=[];
-  p.sessions.forEach(function(s){rows.push({s:s,f:'<strong>'+s.formation.replace(' — ','</strong><br><small>')+'</small>',
+  /* Bouton « Réserver » : ouvre le bulletin avec les dates (et, si on la reconnaît, la formule) déjà cochées */
+  var C=j.creneaux||{},FAM={'Formation de base':'bases','Perfectionnement':'perf','Coaching':'coach','Popit':'popit','Amande':'amandes'},FID={bases:'base',perf:'perfectionnement',coach:'perfectionnement-prive',popit:'popit',amandes:'amandes-russes'};
+  function tarifLabel(k){var x=k.split(':'),F=window.FORMATIONS||[],i;for(i=0;i<F.length;i++)if(F[i].id===FID[x[0]])return ((F[i].tarifs||[])[+x[1]]||{}).label||'';return '';}
+  function lien(s,nom){
+    var u='inscription.html?du='+s.debut+'&au='+s.fin;if(!nom)return u;
+    var k=Object.keys(C).filter(function(c){return (C[c]||[]).some(function(x){return x.debut===s.debut&&x.fin===s.fin;});});
+    var fam=null;Object.keys(FAM).forEach(function(f){if(nom.indexOf(f)===0)fam=FAM[f];});
+    if(fam)k=k.filter(function(c){return c.split(':')[0]===fam;});
+    var mode=/En (groupe|duo|privé)/i.exec(nom);
+    if(k.length>1&&mode){var k2=k.filter(function(c){return tarifLabel(c).toLowerCase().indexOf(mode[1].toLowerCase())>=0;});if(k2.length)k=k2;}
+    return k.length===1?u+'&c='+encodeURIComponent(k[0]):u;
+  }
+  p.sessions.forEach(function(s){rows.push({s:s,u:lien(s,s.formation),f:'<strong>'+s.formation.replace(' — ','</strong><br><small>')+'</small>',
     b:s.reste<=0?'<span class="badge complet">Complet</span>':(s.reste===1&&s.places>1?'<span class="badge peu">Dernière place</span>':'<span class="badge ok">'+s.reste+(s.reste>1?' places restantes':' place restante')+'</span>'),ok:s.reste>0});});
-  p.libres.forEach(function(s){rows.push({s:s,f:'<strong>Dates libres</strong><br><small>Formation de votre choix</small>',b:'<span class="badge ok">Disponible</span>',ok:true});});
+  p.libres.forEach(function(s){rows.push({s:s,u:lien(s,null),f:'<strong>Dates libres</strong><br><small>Formation de votre choix</small>',b:'<span class="badge ok">Disponible</span>',ok:true});});
   var curMo='',moisLabel=function(s){var t=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z'));return t.charAt(0).toUpperCase()+t.slice(1);};
 rows.sort(function(a,b){return a.s.debut<b.s.debut?-1:(a.s.debut>b.s.debut?1:0);});
   box.innerHTML=rows.length?'<div class="tablewrap"><table class="plan"><thead><tr><th>Dates</th><th>Formation</th><th>Places</th><th></th></tr></thead><tbody>'+rows.map(function(r){var mo=r.s.debut.slice(0,7),hd='';if(mo!==curMo){curMo=mo;hd='<tr class="pl-mois"><th colspan="4">'+moisLabel(r.s.debut)+'</th></tr>';}
-    return hd+'<tr><td>'+per(r.s)+'</td><td>'+r.f+'</td><td>'+r.b+'</td><td>'+(r.ok?'<a class="btn ghost" style="padding:8px 18px" href="inscription.html">Réserver</a>':'')+'</td></tr>';
+    return hd+'<tr><td>'+per(r.s)+'</td><td>'+r.f+'</td><td>'+r.b+'</td><td>'+(r.ok?'<a class="btn ghost" style="padding:8px 18px" href="'+r.u+'">Réserver</a>':'')+'</td></tr>';
   }).join('')+'</tbody></table></div>':'<div class="notice"><strong>Aucune date n\'est publiée pour le moment.</strong> <a href="rendez-vous.html">Contactez-moi</a> : d\'autres sessions peuvent être ouvertes.</div>';
 }).catch(function(){
   box.innerHTML='<div class="notice">Le planning n\'a pas pu être chargé. <a href="rendez-vous.html">Contactez-moi</a> pour connaître les dates disponibles.</div>';
