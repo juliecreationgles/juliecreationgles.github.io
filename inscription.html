@@ -132,6 +132,7 @@ function rendreDates(){
     box.innerHTML=mine.map(function(c){
       var l=CR[c.site]||[],n=jfNom(c.site),head='<h4>Vos dates — '+c.o+'</h4>';
       if(!l.length)return head+'<p class="hint">Aucune date disponible pour le moment pour cette formule. Envoyez quand même votre bulletin : je vous proposerai des dates.</p>';
+      if(PRE&&!preOk(c.site))head+='<p class="hint">Les dates choisies sur le planning ('+prePer()+') ne sont pas proposées pour cette formule. Choisissez une autre date ci-dessous, ou une autre formule.</p>';
       return head+'<div class="jf-dl">'+l.map(function(s){
         var per=s.debut===s.fin?jfd(s.debut):'Du '+jfd(s.debut)+' au '+jfd(s.fin);
         var p=s.deja?(s.places>1?s.places+' places restantes':'Dernière place'):'';
@@ -141,6 +142,8 @@ function rendreDates(){
     }).join('');
   });
   Object.keys(prev).forEach(function(k){var x=form.querySelector('.jf-gdates input[name="'+k+'"][value="'+prev[k]+'"]');if(x)x.checked=true;});
+  /* Dates choisies sur le planning : cochées d'office si elles existent pour la formule (sans écraser un choix déjà fait) */
+  if(PRE&&CR)ch.forEach(function(c){var n=jfNom(c.site);if(form.querySelector('.jf-gdates input[name="'+n+'"]:checked')||!preOk(c.site))return;var x=form.querySelector('.jf-gdates input[name="'+n+'"][value="'+PRE.du+'"]');if(x)x.checked=true;});
 }
 function chargerCreneaux(){return fetch(API,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){CR=j.creneaux||{};CR_ERR=false;}).catch(function(){CR=null;CR_ERR=true;}).then(rendreDates);}
 form.addEventListener('change',function(ev){if(G.some(function(g){return g.k===ev.target.name;}))rendreDates();});
@@ -162,6 +165,19 @@ form.addEventListener('submit',function(ev){
       else{err.textContent=(j.msg||'Ces dates ne sont plus disponibles.')+' Merci de choisir une autre date.';chargerCreneaux();var k=(j.indispo&&j.indispo[0]||'').split(':')[0];var b=document.getElementById('jf-dl-'+k);if(b)b.scrollIntoView({behavior:'smooth',block:'center'});}})
     .catch(function(){btn.disabled=false;err.textContent='Impossible de réserver vos dates pour le moment. Réessayez dans un instant.';});
 });
+/* Arrivée depuis le bouton « Réserver » du planning : ?du=AAAA-MM-JJ&au=AAAA-MM-JJ[&c=bases:0] */
+var PRE=(function(){var q=new URLSearchParams(location.search),du=q.get('du')||'',au=q.get('au')||'',c=/^([a-z]+):(\d+)$/.exec(q.get('c')||'');var re=/^\d{4}-\d{2}-\d{2}$/;if(!re.test(du))return null;if(!re.test(au))au=du;return{du:du,au:au,k:c&&c[1],i:c&&c[2]};})();
+function preOk(site){return (CR&&CR[site]||[]).some(function(s){return s.debut===PRE.du&&s.fin===PRE.au;});}
+function prePer(){return PRE.du===PRE.au?'le '+jfd(PRE.du):'du '+jfd(PRE.du)+' au '+jfd(PRE.au);}
+if(PRE){
+  var preBox=PRE.k&&form.querySelector('input[name="'+PRE.k+'"][value="'+PRE.i+'"]'),preG=null;
+  G.forEach(function(g){if(g.k===PRE.k)preG=g;});
+  if(preBox){preBox.checked=true;preBox.dispatchEvent(new Event('change',{bubbles:true}));}
+  var preNote=document.createElement('div');preNote.className='notice';preNote.style.marginBottom='16px';
+  preNote.innerHTML=preBox&&preG?'<strong>Votre choix :</strong> '+preG.t+' — '+preG.o[+PRE.i][1]+', '+prePer()+'. La formule et les dates sont déjà cochées dans le bulletin ci-dessous : il vous reste à le compléter.'
+    :'<strong>Vos dates :</strong> '+prePer()+'. Cochez ci-dessous la formation qui vous intéresse : si elle est proposée à ces dates, elles seront déjà sélectionnées.';
+  document.getElementById('formulaire').insertBefore(preNote,document.getElementById('formulaire').firstChild);
+}
 chargerCreneaux();
 form.addEventListener('submit',function(ev){
 ev.preventDefault();var err=document.getElementById('jf-err');err.textContent='';
