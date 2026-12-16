@@ -91,8 +91,11 @@
   /* ---------- cartes formations ---------- */
   function cards(limit) {
     return F.slice(0, limit || F.length).map(function (f) {
+      /* « Présentiel » n'est pas affiché ici (toutes les formations le sont) ; il reste dans le détail des programmes */
+      var fmt = String(f.format || "").replace(/^présentiel\s*,?\s*/i, "");
+      fmt = fmt ? fmt.charAt(0).toUpperCase() + fmt.slice(1) : "";
       return '<article class="card"><h3>' + esc(f.titre) + (f.exemple ? exBadge : "") + "</h3>" +
-        '<div class="meta"><span class="badge">' + esc(f.format) + '</span><span class="badge">' + esc(f.duree) + "</span></div>" +
+        '<div class="meta">' + (fmt ? '<span class="badge">' + esc(fmt) + '</span>' : '') + '<span class="badge">' + esc(f.duree) + "</span></div>" +
         "<p>" + esc(f.accroche) + '</p><div class="price">' + fromPrice(f) + '</div><div class="push"><a class="btn ghost" href="formations.html#' + f.id + '">Voir le programme</a></div></article>';
     }).join("");
   }
