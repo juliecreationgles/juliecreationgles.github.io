@@ -59,7 +59,7 @@
   function header() {
     var items = [
       ["index.html", "Accueil"], ["formations.html", "Formations"], ["planning.html", "Planning"], ["tarifs.html", "Tarifs"], ["simulateur-de-devis.html", "Devis"],
-      ["prendre-rendez-vous.html", "Prendre rendez-vous pour mes ongles"], ["rendez-vous.html", "Rendez-vous téléphonique"], ["index.html#contact", "Contact"]
+      ["prendre-rendez-vous.html", "RDV ongles"], ["rendez-vous.html", "Rendez-vous téléphonique"], ["index.html#contact", "Contact"]
     ];
     var li = items.map(function (it) {
       var cur = (it[0] === page) ? ' aria-current="page"' : "";
